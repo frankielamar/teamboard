@@ -239,3 +239,12 @@ body { font-size: 16px; }
 .fit-hero { height: 100vh; height: 100svh; min-height: 0; overflow: hidden; border-bottom: 0; }
 .fit-body { flex: 1; min-height: 0; padding: 0 8vw 40px; }
 .trusted { padding: 60px 0 20px; }
+
+/* Stop the photo leaking outside the hero */
+html, body { background: #0a0a0a; margin: 0; overflow-x: hidden; }
+.fit-hero { position: relative; background-repeat: no-repeat; background-color: #0a0a0a; contain: paint; }
+.trusted { position: relative; background: #0a0a0a; z-index: 1; }
+
+/* Page-like scrolling: snap to the start of each section */
+html { scroll-snap-type: y proximity; }
+.fit-hero, .trusted { scroll-snap-align: start; }

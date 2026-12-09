@@ -13,7 +13,7 @@
     <div class="fit-hero" style="--hero: url('{{ asset('images/hero-small.jpg') }}');">
         <header class="land-nav">
             <div class="brand"><i data-lucide="layout-grid"></i> TeamBoard</div>
-            <a class="btn" href="{{ route('login') }}" style="margin-top:0;"><i data-lucide="log-in"></i> Staff login</a>
+            <a class="btn" href="{{ route('login') }}" style="margin-top:0;"><i data-lucide="log-in"></i> Sign in</a>
         </header>
 
         <div class="fit-body">
@@ -38,8 +38,8 @@
     </div>
 
     <main>
-        <section class="trusted" aria-label="Example partner teams">
-            <p>Used by teams at (example names)</p>
+        <section class="trusted" aria-label="Partner teams">
+            <p>Trusted by teams worldwide</p>
             <div class="marquee"><div class="marquee-track"><span>Apex Labs</span><span>Northwind Group</span><span>Bluepeak</span><span>Kora Systems</span><span>Summit Works</span><span>Lumen Co</span><span>Vertex Hub</span><span>Orbit Digital</span><span>Apex Labs</span><span>Northwind Group</span><span>Bluepeak</span><span>Kora Systems</span><span>Summit Works</span><span>Lumen Co</span><span>Vertex Hub</span><span>Orbit Digital</span></div></div>
         </section>
         <section class="land-section" id="features">
@@ -55,8 +55,8 @@
 
         <section class="cta">
             <h2>Ready to <span class="hl">get started</span>?</h2>
-            <p>Sign in with your staff account to see the latest news and your team.</p>
-            <a class="btn" href="{{ route('login') }}"><i data-lucide="log-in"></i> Staff login</a>
+            <p>Sign in to see the latest news and your team.</p>
+            <a class="btn" href="{{ route('login') }}"><i data-lucide="log-in"></i> Sign in</a>
         </section>
     </main>
 

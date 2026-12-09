@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Login - TeamBoard')
+@section('title', 'Sign in - TeamBoard')
 
 @section('content')
 <div class="card">
-    <h1>Staff Login</h1>
+    <h1>Sign in to TeamBoard</h1>
     <form method="POST" action="{{ route('login.submit') }}">
         @csrf
         <label for="email">Email</label>
@@ -16,7 +16,7 @@
         <label for="password">Password</label>
         <input type="password" id="password" name="password" required>
 
-        <button type="submit">Login</button>
+        <button type="submit">Sign in</button>
     </form>
 </div>
 @endsection
