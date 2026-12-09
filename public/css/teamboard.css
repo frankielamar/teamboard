@@ -370,3 +370,21 @@ html, body { background: var(--bg); }
 .file-meta small { color: var(--muted); }
 .file-remove { margin: 0; padding: 7px 16px; background: transparent; color: var(--text); border: 1px solid var(--border); }
 .file-remove:hover { background: var(--border); }
+
+/* Dashboard charts */
+.bar-row { display: grid; grid-template-columns: 110px 1fr 28px; gap: 12px; align-items: center; margin: 12px 0; }
+.bar-label { color: var(--text); font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { height: 12px; border-radius: 999px; background: var(--panel-2); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--lime); }
+.bar-val { color: var(--muted); font-size: .85rem; text-align: right; }
+
+.cols { display: flex; align-items: flex-end; gap: 10px; height: 170px; margin-top: 18px; }
+.col-group { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+.col-bars { display: flex; align-items: flex-end; justify-content: center; gap: 4px; width: 100%; height: 140px; }
+.col-bar { width: 40%; max-width: 22px; min-height: 3px; border-radius: 6px 6px 0 0; }
+.col-bar.a, .dot.a { background: var(--lime); }
+.col-bar.d, .dot.d { background: var(--muted); }
+.col-label { margin-top: 8px; color: var(--muted); font-size: .75rem; white-space: nowrap; }
+.legend { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .85rem; margin: 14px 0 0; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 10px; }
+.legend .dot:first-child { margin-left: 0; }

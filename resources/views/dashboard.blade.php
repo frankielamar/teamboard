@@ -32,6 +32,38 @@
 
 <div class="two-col">
     <div class="card">
+        <h2>Staff by <span class="hl">department</span></h2>
+        @php($deptMax = max($byDepartment->max() ?? 1, 1))
+        @forelse ($byDepartment as $dept => $total)
+            <div class="bar-row">
+                <span class="bar-label">{{ $dept }}</span>
+                <div class="bar-track"><div class="bar-fill" style="width: {{ round($total / $deptMax * 100) }}%"></div></div>
+                <span class="bar-val">{{ $total }}</span>
+            </div>
+        @empty
+            <p>No department data yet.</p>
+        @endforelse
+    </div>
+
+    <div class="card">
+        <h2>Activity, <span class="hl">last 6 weeks</span></h2>
+        <div class="cols" role="img" aria-label="Announcements and documents per week for the last six weeks">
+            @foreach ($weekly as $w)
+                <div class="col-group">
+                    <div class="col-bars">
+                        <div class="col-bar a" style="height: {{ round($w['announcements'] / $weeklyMax * 100) }}%" title="{{ $w['announcements'] }} announcements"></div>
+                        <div class="col-bar d" style="height: {{ round($w['documents'] / $weeklyMax * 100) }}%" title="{{ $w['documents'] }} documents"></div>
+                    </div>
+                    <span class="col-label">{{ $w['label'] }}</span>
+                </div>
+            @endforeach
+        </div>
+        <p class="legend"><span class="dot a"></span> Announcements <span class="dot d"></span> Documents</p>
+    </div>
+</div>
+
+<div class="two-col">
+    <div class="card">
         <h2>Latest <span class="hl">announcements</span></h2>
         @forelse ($latestAnnouncements as $announcement)
             <div class="list-item">
