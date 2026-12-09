@@ -4,62 +4,56 @@ namespace App\Http\Controllers;
 
 use App\Models\Document;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class DocumentController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $documents = Document::with('user')->latest()->paginate(10);
+        return view('documents.index', compact('documents'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('documents.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'file' => ['required', 'file', 'max:2048', 'mimes:pdf,doc,docx,xls,xlsx,ppt,pptx,txt,jpg,jpeg,png'],
+        ]);
+
+        $file = $request->file('file');
+
+        $request->user()->documents()->create([
+            'title' => $data['title'],
+            'file_path' => $file->store('documents'),
+            'original_name' => $file->getClientOriginalName(),
+        ]);
+
+        return redirect()->route('documents.index')
+            ->with('success', 'Document uploaded.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Document $document)
+    public function download(Document $document)
     {
-        //
+        abort_unless(Storage::exists($document->file_path), 404);
+
+        return Storage::download($document->file_path, $document->original_name);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Document $document)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Document $document)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Document $document)
     {
-        //
+        $user = auth()->user();
+        abort_unless($user->isAdmin() || $document->user_id === $user->id, 403);
+
+        Storage::delete($document->file_path);
+        $document->delete();
+
+        return redirect()->route('documents.index')
+            ->with('success', 'Document deleted.');
     }
 }

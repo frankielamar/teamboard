@@ -27,6 +27,7 @@
             @auth
                 <a href="{{ route('announcements.index') }}">Announcements</a>
                 <a href="{{ route('staff.index') }}">Staff Directory</a>
+                <a href="{{ route('documents.index') }}">Documents</a>
             @endauth
         </nav>
         @auth
