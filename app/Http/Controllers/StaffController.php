@@ -10,6 +10,7 @@ class StaffController extends Controller
     public function index(Request $request)
     {
         $search = $request->query('search');
+        $department = $request->query('department');
 
         $staff = User::query()
             ->when($search, function ($query) use ($search) {
@@ -19,10 +20,16 @@ class StaffController extends Controller
                       ->orWhere('position', 'like', "%{$search}%");
                 });
             })
+            ->when($department, fn ($query) => $query->where('department', $department))
             ->orderBy('name')
-            ->paginate(10)
+            ->paginate(12)
             ->withQueryString();
 
-        return view('staff.index', compact('staff', 'search'));
+        $departments = User::whereNotNull('department')
+            ->distinct()
+            ->orderBy('department')
+            ->pluck('department');
+
+        return view('staff.index', compact('staff', 'search', 'department', 'departments'));
     }
 }
