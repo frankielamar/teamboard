@@ -7,6 +7,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/teamboard.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <script>try { var t = localStorage.getItem('tb-theme'); if (t) { document.documentElement.setAttribute('data-theme', t); } } catch (e) {}</script>
+    <script src="{{ asset('js/teamboard.js') }}" defer></script>
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -50,6 +53,7 @@
                 <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
                 <i data-lucide="calendar"></i>
                 <span>{{ now()->format('l, d F Y') }}</span>
+                <button type="button" id="themeBtn" class="theme-btn" aria-label="Switch between light and dark theme"><i data-lucide="sun-moon"></i></button>
             </header>
             <main id="content">
                 @if (session('success'))
