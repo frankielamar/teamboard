@@ -7,59 +7,70 @@ use Illuminate\Http\Request;
 
 class AnnouncementController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    private function ensureAdmin(): void
+    {
+        abort_unless(auth()->user()->isAdmin(), 403, 'Only admins can do this.');
+    }
+
     public function index()
     {
-        //
+        $announcements = Announcement::with('user')->latest()->paginate(10);
+        return view('announcements.index', compact('announcements'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        $this->ensureAdmin();
+        return view('announcements.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $this->ensureAdmin();
+
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'body' => ['required', 'string'],
+        ]);
+
+        $request->user()->announcements()->create($data);
+
+        return redirect()->route('announcements.index')
+            ->with('success', 'Announcement posted.');
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Announcement $announcement)
     {
-        //
+        return view('announcements.show', compact('announcement'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Announcement $announcement)
     {
-        //
+        $this->ensureAdmin();
+        return view('announcements.edit', compact('announcement'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Announcement $announcement)
     {
-        //
+        $this->ensureAdmin();
+
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'body' => ['required', 'string'],
+        ]);
+
+        $announcement->update($data);
+
+        return redirect()->route('announcements.index')
+            ->with('success', 'Announcement updated.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Announcement $announcement)
     {
-        //
+        $this->ensureAdmin();
+        $announcement->delete();
+
+        return redirect()->route('announcements.index')
+            ->with('success', 'Announcement deleted.');
     }
 }
