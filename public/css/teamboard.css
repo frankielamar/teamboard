@@ -335,3 +335,38 @@ label.check input { width: auto; margin: 0; }
 .new-tag { padding: 3px 10px; border-radius: 999px; font-size: .72rem; font-weight: 800; background: var(--lime); color: #000; }
 .badge-count { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--lime); color: #000; font-size: .75rem; font-weight: 800; text-align: center; }
 .sidebar nav a.active .badge-count { background: #000; color: var(--lime); }
+
+/* Page background follows the theme (fixes light mode) */
+html, body { background: var(--bg); }
+
+/* Dashboard: calmer cards, no blue */
+.stat { padding: 20px; display: flex; flex-direction: column; }
+.stat .badge { position: static; width: 38px; height: 38px; margin-bottom: 14px; background: rgba(180, 247, 42, .12); color: var(--lime); }
+.stat .num { font-size: 1.8rem; }
+.hero { padding: 26px 30px; }
+.tiles { grid-template-columns: repeat(3, 1fr); }
+.tile { min-height: 110px; }
+.tile-blue { background: var(--panel); border: 1px solid var(--border); }
+.tile-blue small, .tile-dark small { color: var(--lime); opacity: 1; }
+
+/* Drag and drop upload */
+.dropzone { position: relative; margin-top: 14px; border: 2px dashed var(--border); border-radius: 18px; background: var(--panel-2); transition: border-color .15s, background .15s; }
+.dropzone:hover, .dropzone.drag { border-color: var(--lime); background: rgba(180, 247, 42, .06); }
+.dropzone:focus-within { outline: 2px solid var(--lime); outline-offset: 2px; }
+.dropzone input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.dz-inner { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 46px 20px; pointer-events: none; }
+.dz-icon { width: 54px !important; height: 54px !important; color: var(--lime); margin-bottom: 14px; }
+.dz-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; border-radius: 999px; background: var(--lime); color: #000; font-weight: 700; }
+.dropzone:hover .dz-btn, .dropzone.drag .dz-btn { background: var(--lime-dark); }
+.dz-text { margin: 12px 0 2px; color: var(--text); }
+.dz-hint { margin: 0; color: var(--muted); font-size: .85rem; }
+.dropzone.has-file { border-style: solid; }
+
+.file-preview { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel-2); }
+.file-preview[hidden] { display: none; }
+.file-ext { min-width: 52px; padding: 8px 10px; border-radius: 10px; background: var(--lime); color: #000; font-weight: 800; font-size: .75rem; text-align: center; text-transform: uppercase; }
+.file-meta { flex: 1; min-width: 0; }
+.file-meta strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-meta small { color: var(--muted); }
+.file-remove { margin: 0; padding: 7px 16px; background: transparent; color: var(--text); border: 1px solid var(--border); }
+.file-remove:hover { background: var(--border); }
