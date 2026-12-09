@@ -8,10 +8,22 @@ use Illuminate\Support\Facades\Storage;
 
 class DocumentController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $documents = Document::with('user')->latest()->paginate(10);
-        return view('documents.index', compact('documents'));
+        $search = $request->query('search');
+
+        $documents = Document::with('user')
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('title', 'like', "%{$search}%")
+                      ->orWhere('original_name', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('documents.index', compact('documents', 'search'));
     }
 
     public function create()

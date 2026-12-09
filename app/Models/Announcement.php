@@ -10,7 +10,14 @@ class Announcement extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'title', 'body'];
+    public const CATEGORIES = ['General', 'Urgent', 'Event', 'HR'];
+
+    protected $fillable = ['user_id', 'title', 'body', 'category', 'pinned'];
+
+    protected function casts(): array
+    {
+        return ['pinned' => 'boolean'];
+    }
 
     public function user(): BelongsTo
     {

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Announcement;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class AnnouncementController extends Controller
 {
@@ -12,10 +13,32 @@ class AnnouncementController extends Controller
         abort_unless(auth()->user()->isAdmin(), 403, 'Only admins can do this.');
     }
 
-    public function index()
+    private function rules(): array
     {
-        $announcements = Announcement::with('user')->latest()->paginate(10);
-        return view('announcements.index', compact('announcements'));
+        return [
+            'title' => ['required', 'string', 'max:255'],
+            'body' => ['required', 'string'],
+            'category' => ['nullable', Rule::in(Announcement::CATEGORIES)],
+        ];
+    }
+
+    public function index(Request $request)
+    {
+        $category = $request->query('category');
+        if (!in_array($category, Announcement::CATEGORIES, true)) {
+            $category = null;
+        }
+
+        $announcements = Announcement::with('user')
+            ->when($category, fn ($q) => $q->where('category', $category))
+            ->orderByDesc('pinned')
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        $categories = Announcement::CATEGORIES;
+
+        return view('announcements.index', compact('announcements', 'category', 'categories'));
     }
 
     public function create()
@@ -28,10 +51,9 @@ class AnnouncementController extends Controller
     {
         $this->ensureAdmin();
 
-        $data = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'body' => ['required', 'string'],
-        ]);
+        $data = $request->validate($this->rules());
+        $data['category'] = $data['category'] ?? 'General';
+        $data['pinned'] = $request->boolean('pinned');
 
         $request->user()->announcements()->create($data);
 
@@ -54,10 +76,9 @@ class AnnouncementController extends Controller
     {
         $this->ensureAdmin();
 
-        $data = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'body' => ['required', 'string'],
-        ]);
+        $data = $request->validate($this->rules());
+        $data['category'] = $data['category'] ?? 'General';
+        $data['pinned'] = $request->boolean('pinned');
 
         $announcement->update($data);
 

@@ -270,3 +270,23 @@ td.actions a { margin-right: 14px; }
 .btn-link { background: none; color: #ff6b6b; padding: 0; margin: 0; border-radius: 0; font-weight: 600; display: inline; }
 .btn-link:hover { background: none; text-decoration: underline; }
 select option { background: #0a0d14; color: #fff; }
+
+/* Batch 3 styles */
+.meta-row { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+.cat { padding: 3px 12px; border-radius: 999px; font-size: .75rem; font-weight: 700; background: rgba(154, 163, 178, .18); color: #c4cad6; }
+.cat-urgent { background: rgba(255, 107, 107, .18); color: #ff8a8a; }
+.cat-event { background: rgba(31, 0, 255, .25); color: #a99bff; }
+.cat-hr { background: rgba(125, 211, 252, .18); color: #7dd3fc; }
+.cat-general { background: rgba(180, 247, 42, .15); color: var(--lime); }
+.pin { display: inline-flex; align-items: center; gap: 4px; color: var(--lime); font-size: .8rem; font-weight: 700; }
+.pin svg.lucide { width: 14px; height: 14px; }
+.card.pinned { border-color: var(--lime); }
+label.check { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+label.check input { width: auto; margin: 0; }
+.doc-card { display: flex; gap: 18px; align-items: flex-start; }
+.doc-icon { width: 54px; height: 54px; border-radius: 14px; background: rgba(180, 247, 42, .12); color: var(--lime); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.doc-icon svg.lucide { width: 26px; height: 26px; }
+.doc-body { flex: 1; min-width: 0; }
+.doc-body h2 { margin-bottom: 2px; }
+.doc-file { color: var(--muted); margin: 0 0 6px; word-break: break-all; }
+.ext { margin-left: 8px; padding: 1px 8px; border-radius: 6px; background: var(--panel-2); font-size: .7rem; font-weight: 700; }
