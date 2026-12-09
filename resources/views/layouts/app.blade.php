@@ -22,7 +22,7 @@
             <nav aria-label="Main navigation">
                 <p class="nav-label">Menu</p>
                 <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><i data-lucide="layout-dashboard"></i> Dashboard</a>
-                <a href="{{ route('announcements.index') }}" class="{{ request()->routeIs('announcements.index', 'announcements.show') ? 'active' : '' }}"><i data-lucide="megaphone"></i> Announcements</a>
+                <a href="{{ route('announcements.index') }}" class="{{ request()->routeIs('announcements.index', 'announcements.show') ? 'active' : '' }}"><i data-lucide="megaphone"></i> Announcements @php $unread = auth()->user()->unreadAnnouncementsCount(); @endphp @if ($unread > 0)<span class="badge-count">{{ $unread }}</span>@endif</a>
                 <a href="{{ route('staff.index') }}" class="{{ request()->routeIs('staff.*') ? 'active' : '' }}"><i data-lucide="users"></i> Staff Directory</a>
                 <a href="{{ route('documents.index') }}" class="{{ request()->routeIs('documents.index') ? 'active' : '' }}"><i data-lucide="file-text"></i> Documents</a>
                 <a href="{{ route('documents.create') }}" class="{{ request()->routeIs('documents.create') ? 'active' : '' }}"><i data-lucide="upload"></i> Upload Document</a>
@@ -33,6 +33,8 @@
                     <p class="nav-label">Admin</p>
                     <a href="{{ route('announcements.create') }}" class="{{ request()->routeIs('announcements.create') ? 'active' : '' }}"><i data-lucide="square-pen"></i> New Announcement</a>
                     <a href="{{ route('admin.staff.index') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}"><i data-lucide="shield-check"></i> Manage Staff</a>
+                    <a href="{{ route('admin.activity.index') }}" class="{{ request()->routeIs('admin.activity.*') ? 'active' : '' }}"><i data-lucide="activity"></i> Activity Log</a>
+                    <a href="{{ route('admin.export.staff') }}"><i data-lucide="download"></i> Export Staff CSV</a>
                 @endif
             </nav>
             <div class="sidebar-user">

@@ -330,3 +330,8 @@ label.check input { width: auto; margin: 0; }
 :root[data-theme="light"] .error { color: #b91c1c; }
 :root[data-theme="light"] .staff-role, :root[data-theme="light"] .pin { color: #3f6212; }
 :root[data-theme="light"] .cat-general { color: #3f6212; }
+
+/* Batch 5 styles */
+.new-tag { padding: 3px 10px; border-radius: 999px; font-size: .72rem; font-weight: 800; background: var(--lime); color: #000; }
+.badge-count { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--lime); color: #000; font-size: .75rem; font-weight: 800; text-align: center; }
+.sidebar nav a.active .badge-count { background: #000; color: var(--lime); }

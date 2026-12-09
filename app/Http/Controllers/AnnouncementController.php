@@ -63,6 +63,8 @@ class AnnouncementController extends Controller
 
     public function show(Announcement $announcement)
     {
+        auth()->user()->readAnnouncements()->syncWithoutDetaching([$announcement->id]);
+
         return view('announcements.show', compact('announcement'));
     }
 

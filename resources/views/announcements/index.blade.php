@@ -16,10 +16,12 @@
     @endforeach
 </div>
 
+@php $readIds = auth()->user()->readAnnouncements()->pluck('announcements.id')->all(); @endphp
 @forelse ($announcements as $announcement)
     <div class="card {{ $announcement->pinned ? 'pinned' : '' }}">
         <p class="meta-row">
             <span class="cat cat-{{ strtolower($announcement->category) }}">{{ $announcement->category }}</span>
+            @unless (in_array($announcement->id, $readIds))<span class="new-tag">New</span>@endunless
             @if ($announcement->pinned)
                 <span class="pin"><i data-lucide="pin"></i> Pinned</span>
             @endif

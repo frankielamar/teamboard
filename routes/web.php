@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\ActivityLogController;
+use App\Http\Controllers\Admin\ExportController;
 use App\Http\Controllers\Admin\StaffAdminController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AuthController;
@@ -28,6 +30,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
     Route::prefix('admin')->name('admin.')->group(function () {
+        Route::get('/export/staff', [ExportController::class, 'staff'])->name('export.staff');
+        Route::get('/activity', [ActivityLogController::class, 'index'])->name('activity.index');
         Route::resource('staff', StaffAdminController::class)->except(['show']);
     });
 });
