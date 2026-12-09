@@ -24,9 +24,12 @@
                 <a href="{{ route('documents.index') }}" class="{{ request()->routeIs('documents.index') ? 'active' : '' }}"><i data-lucide="file-text"></i> Documents</a>
                 <a href="{{ route('documents.create') }}" class="{{ request()->routeIs('documents.create') ? 'active' : '' }}"><i data-lucide="upload"></i> Upload Document</a>
 
+                <a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.*') ? 'active' : '' }}"><i data-lucide="user-round"></i> My Profile</a>
+
                 @if (auth()->user()->isAdmin())
                     <p class="nav-label">Admin</p>
                     <a href="{{ route('announcements.create') }}" class="{{ request()->routeIs('announcements.create') ? 'active' : '' }}"><i data-lucide="square-pen"></i> New Announcement</a>
+                    <a href="{{ route('admin.staff.index') }}" class="{{ request()->routeIs('admin.*') ? 'active' : '' }}"><i data-lucide="shield-check"></i> Manage Staff</a>
                 @endif
             </nav>
             <div class="sidebar-user">

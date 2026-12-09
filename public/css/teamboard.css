@@ -263,3 +263,10 @@ html { scroll-snap-type: y proximity; }
 .staff-meta { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-size: .9rem; margin: 4px 0; word-break: break-all; }
 .staff-meta svg.lucide { width: 15px; height: 15px; }
 .tag { display: inline-block; margin-top: 10px; padding: 3px 12px; border-radius: 999px; background: rgba(180, 247, 42, .15); color: var(--lime); font-size: .75rem; font-weight: 700; }
+
+/* Admin tables */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+td.actions a { margin-right: 14px; }
+.btn-link { background: none; color: #ff6b6b; padding: 0; margin: 0; border-radius: 0; font-weight: 600; display: inline; }
+.btn-link:hover { background: none; text-decoration: underline; }
+select option { background: #0a0d14; color: #fff; }
