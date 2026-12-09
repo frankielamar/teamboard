@@ -3,18 +3,36 @@
 @section('title', 'Dashboard - TeamBoard')
 
 @section('content')
-<h1>Welcome back, {{ auth()->user()->name }} 👋</h1>
+<section class="hero">
+    <h1>Welcome back, <span class="hl">{{ auth()->user()->name }}</span></h1>
+    <p>Your company news, staff and shared files in one place.</p>
+</section>
 
 <div class="stats">
-    <div class="stat"><div class="num">{{ $staffCount }}</div><div class="lbl">Staff members</div></div>
-    <div class="stat"><div class="num">{{ $departmentCount }}</div><div class="lbl">Departments</div></div>
-    <div class="stat"><div class="num">{{ $announcementCount }}</div><div class="lbl">Announcements</div></div>
-    <div class="stat"><div class="num">{{ $documentCount }}</div><div class="lbl">Shared documents</div></div>
+    <div class="stat"><span class="badge">01</span><div class="num">{{ $staffCount }}</div><div class="lbl">Staff members</div></div>
+    <div class="stat"><span class="badge">02</span><div class="num">{{ $departmentCount }}</div><div class="lbl">Departments</div></div>
+    <div class="stat"><span class="badge">03</span><div class="num">{{ $announcementCount }}</div><div class="lbl">Announcements</div></div>
+    <div class="stat"><span class="badge">04</span><div class="num">{{ $documentCount }}</div><div class="lbl">Shared documents</div></div>
+</div>
+
+<div class="tiles">
+    <a class="tile tile-dark" href="{{ route('announcements.index') }}">
+        <small>Notice board</small>
+        <strong>Read the latest announcements</strong>
+    </a>
+    <a class="tile tile-blue" href="{{ route('staff.index') }}">
+        <small>Discover</small>
+        <strong>Staff Directory</strong>
+    </a>
+    <a class="tile tile-lime" href="{{ route('documents.create') }}">
+        <small>Share a file</small>
+        <strong>Upload document</strong>
+    </a>
 </div>
 
 <div class="two-col">
     <div class="card">
-        <h2>Latest announcements</h2>
+        <h2>Latest <span class="hl">announcements</span></h2>
         @forelse ($latestAnnouncements as $announcement)
             <div class="list-item">
                 <a href="{{ route('announcements.show', $announcement) }}">{{ $announcement->title }}</a>
@@ -26,7 +44,7 @@
     </div>
 
     <div class="card">
-        <h2>Recent documents</h2>
+        <h2>Recent <span class="hl">documents</span></h2>
         @forelse ($latestDocuments as $document)
             <div class="list-item">
                 <a href="{{ route('documents.download', $document) }}">{{ $document->title }}</a>

@@ -4,7 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'TeamBoard')</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/teamboard.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -12,18 +15,18 @@
     @auth
     <div class="shell">
         <aside class="sidebar" id="sidebar">
-            <div class="brand">📌 TeamBoard</div>
+            <div class="brand"><i data-lucide="layout-grid"></i> TeamBoard</div>
             <nav aria-label="Main navigation">
                 <p class="nav-label">Menu</p>
-                <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">🏠 Dashboard</a>
-                <a href="{{ route('announcements.index') }}" class="{{ request()->routeIs('announcements.index', 'announcements.show') ? 'active' : '' }}">📢 Announcements</a>
-                <a href="{{ route('staff.index') }}" class="{{ request()->routeIs('staff.*') ? 'active' : '' }}">👥 Staff Directory</a>
-                <a href="{{ route('documents.index') }}" class="{{ request()->routeIs('documents.index') ? 'active' : '' }}">📄 Documents</a>
-                <a href="{{ route('documents.create') }}" class="{{ request()->routeIs('documents.create') ? 'active' : '' }}">⬆️ Upload Document</a>
+                <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="{{ route('announcements.index') }}" class="{{ request()->routeIs('announcements.index', 'announcements.show') ? 'active' : '' }}"><i data-lucide="megaphone"></i> Announcements</a>
+                <a href="{{ route('staff.index') }}" class="{{ request()->routeIs('staff.*') ? 'active' : '' }}"><i data-lucide="users"></i> Staff Directory</a>
+                <a href="{{ route('documents.index') }}" class="{{ request()->routeIs('documents.index') ? 'active' : '' }}"><i data-lucide="file-text"></i> Documents</a>
+                <a href="{{ route('documents.create') }}" class="{{ request()->routeIs('documents.create') ? 'active' : '' }}"><i data-lucide="upload"></i> Upload Document</a>
 
                 @if (auth()->user()->isAdmin())
                     <p class="nav-label">Admin</p>
-                    <a href="{{ route('announcements.create') }}" class="{{ request()->routeIs('announcements.create') ? 'active' : '' }}">✏️ New Announcement</a>
+                    <a href="{{ route('announcements.create') }}" class="{{ request()->routeIs('announcements.create') ? 'active' : '' }}"><i data-lucide="square-pen"></i> New Announcement</a>
                 @endif
             </nav>
             <div class="sidebar-user">
@@ -34,14 +37,15 @@
                 </div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit">Logout</button>
+                    <button type="submit"><i data-lucide="log-out"></i> Logout</button>
                 </form>
             </div>
         </aside>
 
         <div class="main-area">
             <header class="topbar">
-                <button type="button" id="menuBtn" aria-label="Toggle menu">☰</button>
+                <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle menu"><i data-lucide="menu"></i></button>
+                <i data-lucide="calendar"></i>
                 <span>{{ now()->format('l, d F Y') }}</span>
             </header>
             <main id="content">
@@ -59,9 +63,13 @@
     </script>
     @else
     <main id="content" class="auth-wrap">
-        <div class="auth-brand">📌 TeamBoard</div>
+        <div class="auth-brand"><i data-lucide="layout-grid"></i> TeamBoard</div>
         @yield('content')
     </main>
     @endauth
+
+    <script>
+        if (window.lucide) { lucide.createIcons(); }
+    </script>
 </body>
 </html>
