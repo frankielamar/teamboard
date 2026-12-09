@@ -4,45 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'TeamBoard')</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #1a1a1a; }
-        header { background: #1f3a5f; color: #fff; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; }
-        header a { color: #fff; margin-right: 16px; }
-        main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
-        .card { background: #fff; padding: 16px; margin-bottom: 16px; border-radius: 6px; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        input, textarea { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
-        button { margin-top: 16px; padding: 8px 16px; background: #1f3a5f; color: #fff; border: 0; cursor: pointer; }
-        .error { color: #b00020; }
-        .success { color: #1b5e20; }
-        .skip { position: absolute; left: -999px; }
-        .skip:focus { left: 8px; top: 8px; background: #fff; color: #000; padding: 4px; }
-    </style>
+    <link rel="stylesheet" href="{{ asset('css/teamboard.css') }}">
 </head>
 <body>
     <a class="skip" href="#content">Skip to content</a>
-    <header>
-        <nav aria-label="Main navigation">
-            <strong>TeamBoard</strong>
-            @auth
-                <a href="{{ route('announcements.index') }}">Announcements</a>
-                <a href="{{ route('staff.index') }}">Staff Directory</a>
-                <a href="{{ route('documents.index') }}">Documents</a>
-            @endauth
-        </nav>
-        @auth
-            <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <span>{{ auth()->user()->name }}</span>
-                <button type="submit">Logout</button>
-            </form>
-        @endauth
-    </header>
-    <main id="content">
-        @if (session('success'))
-            <p class="success" role="status">{{ session('success') }}</p>
-        @endif
+
+    @auth
+    <div class="shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">📌 TeamBoard</div>
+            <nav aria-label="Main navigation">
+                <p class="nav-label">Menu</p>
+                <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">🏠 Dashboard</a>
+                <a href="{{ route('announcements.index') }}" class="{{ request()->routeIs('announcements.index', 'announcements.show') ? 'active' : '' }}">📢 Announcements</a>
+                <a href="{{ route('staff.index') }}" class="{{ request()->routeIs('staff.*') ? 'active' : '' }}">👥 Staff Directory</a>
+                <a href="{{ route('documents.index') }}" class="{{ request()->routeIs('documents.index') ? 'active' : '' }}">📄 Documents</a>
+                <a href="{{ route('documents.create') }}" class="{{ request()->routeIs('documents.create') ? 'active' : '' }}">⬆️ Upload Document</a>
+
+                @if (auth()->user()->isAdmin())
+                    <p class="nav-label">Admin</p>
+                    <a href="{{ route('announcements.create') }}" class="{{ request()->routeIs('announcements.create') ? 'active' : '' }}">✏️ New Announcement</a>
+                @endif
+            </nav>
+            <div class="sidebar-user">
+                <div class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
+                <div class="user-info">
+                    <strong>{{ auth()->user()->name }}</strong>
+                    <small>{{ auth()->user()->role }}</small>
+                </div>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit">Logout</button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="main-area">
+            <header class="topbar">
+                <button type="button" id="menuBtn" aria-label="Toggle menu">☰</button>
+                <span>{{ now()->format('l, d F Y') }}</span>
+            </header>
+            <main id="content">
+                @if (session('success'))
+                    <p class="success" role="status">{{ session('success') }}</p>
+                @endif
+                @yield('content')
+            </main>
+        </div>
+    </div>
+    <script>
+        document.getElementById('menuBtn').addEventListener('click', function () {
+            document.getElementById('sidebar').classList.toggle('open');
+        });
+    </script>
+    @else
+    <main id="content" class="auth-wrap">
+        <div class="auth-brand">📌 TeamBoard</div>
         @yield('content')
     </main>
+    @endauth
 </body>
 </html>
