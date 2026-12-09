@@ -9,10 +9,10 @@
 </section>
 
 <div class="stats">
-    <div class="stat"><span class="badge">01</span><div class="num">{{ $staffCount }}</div><div class="lbl">Staff members</div></div>
-    <div class="stat"><span class="badge">02</span><div class="num">{{ $departmentCount }}</div><div class="lbl">Departments</div></div>
-    <div class="stat"><span class="badge">03</span><div class="num">{{ $announcementCount }}</div><div class="lbl">Announcements</div></div>
-    <div class="stat"><span class="badge">04</span><div class="num">{{ $documentCount }}</div><div class="lbl">Shared documents</div></div>
+    <div class="stat"><span class="badge"><i data-lucide="users"></i></span><div class="num">{{ $staffCount }}</div><div class="lbl">Staff members</div></div>
+    <div class="stat"><span class="badge"><i data-lucide="building-2"></i></span><div class="num">{{ $departmentCount }}</div><div class="lbl">Departments</div></div>
+    <div class="stat"><span class="badge"><i data-lucide="megaphone"></i></span><div class="num">{{ $announcementCount }}</div><div class="lbl">Announcements</div></div>
+    <div class="stat"><span class="badge"><i data-lucide="file-text"></i></span><div class="num">{{ $documentCount }}</div><div class="lbl">Shared documents</div></div>
 </div>
 
 <div class="tiles">
