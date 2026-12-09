@@ -26,6 +26,7 @@
             <strong>TeamBoard</strong>
             @auth
                 <a href="{{ route('announcements.index') }}">Announcements</a>
+                <a href="{{ route('staff.index') }}">Staff Directory</a>
             @endauth
         </nav>
         @auth
