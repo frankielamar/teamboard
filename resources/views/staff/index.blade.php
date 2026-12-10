@@ -24,7 +24,7 @@
 <div class="staff-grid">
     @forelse ($staff as $member)
         <article class="staff-card">
-            <div class="staff-avatar">{{ collect(explode(' ', $member->name))->map(fn ($w) => strtoupper(substr($w, 0, 1)))->take(2)->implode('') }}</div>
+            @include('partials.avatar', ['user' => $member, 'class' => 'staff-avatar'])
             <h2>{{ $member->name }}</h2>
             <p class="staff-role">{{ $member->position }}</p>
             <p class="staff-meta"><i data-lucide="building-2"></i> {{ $member->department }}</p>

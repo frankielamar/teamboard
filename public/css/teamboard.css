@@ -460,3 +460,13 @@ main { max-width: 1600px; width: 100%; margin: 0 auto; padding: 28px 40px; }
 .react-btn:hover { background: var(--border); }
 .react-btn.on { background: var(--lime); color: #000; border-color: var(--lime); }
 .react-btn svg.lucide { width: 17px; height: 17px; }
+
+/* Profile photos */
+.avatar-img { object-fit: cover; display: block; background: var(--panel-2); }
+img.staff-avatar { margin: 0 auto 12px; }
+.avatar.avatar-xl { width: 96px; height: 96px; font-size: 2rem; }
+.photo-card { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.photo-actions h2 { margin: 0 0 2px; }
+.photo-hint { margin: 0 0 8px; color: var(--muted); font-size: .85rem; }
+.photo-form { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
+.photo-actions form + form { margin-top: 4px; }

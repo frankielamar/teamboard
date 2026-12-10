@@ -38,7 +38,7 @@
                 @endif
             </nav>
             <div class="sidebar-user">
-                <div class="avatar">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</div>
+                @include('partials.avatar', ['user' => auth()->user(), 'class' => 'avatar'])
                 <div class="user-info">
                     <strong>{{ auth()->user()->name }}</strong>
                     <small>{{ auth()->user()->role }}</small>

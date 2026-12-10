@@ -4,6 +4,8 @@
 
 @section('content')
 <h1>My <span class="hl">Profile</span></h1>
+@include('profile._photo')
+
 
 <div class="card">
     <form method="POST" action="{{ route('profile.update') }}">
