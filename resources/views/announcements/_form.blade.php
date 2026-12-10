@@ -21,6 +21,13 @@
     <span class="error" role="alert">{{ $message }}</span>
 @enderror
 
+<label for="event_date">Event date (optional)</label>
+<input type="date" id="event_date" name="event_date" value="{{ old('event_date', ($announcement->event_date ?? null)?->format('Y-m-d')) }}">
+<small>If set, this announcement also appears on the calendar.</small>
+@error('event_date')
+    <span class="error" role="alert">{{ $message }}</span>
+@enderror
+
 <label for="publish_at">Show from (optional)</label>
 <input type="datetime-local" id="publish_at" name="publish_at" value="{{ old('publish_at', ($announcement->publish_at ?? null)?->format('Y-m-d\TH:i')) }}">
 <small>Leave empty to publish immediately.</small>

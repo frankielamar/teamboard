@@ -26,6 +26,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile/photo', [\App\Http\Controllers\AvatarController::class, 'destroy'])->name('profile.photo.destroy');
     Route::post('/announcements/{announcement}/react', [\App\Http\Controllers\ReactionController::class, 'toggle'])->middleware('throttle:60,1')->name('announcements.react');
     Route::get('/search', \App\Http\Controllers\SearchController::class)->middleware('throttle:60,1')->name('search');
+    Route::get('/calendar', [\App\Http\Controllers\CalendarController::class, 'index'])->name('calendar.index');
     Route::post('/notifications/read-all', [\App\Http\Controllers\NotificationController::class, 'readAll'])->name('notifications.read-all');
     Route::resource('announcements', AnnouncementController::class);
     Route::get('/staff', [StaffController::class, 'index'])->name('staff.index');

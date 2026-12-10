@@ -14,7 +14,7 @@ class Announcement extends Model
 
     public const CATEGORIES = ['General', 'Urgent', 'Event', 'HR'];
 
-    protected $fillable = ['user_id', 'title', 'body', 'category', 'pinned', 'publish_at', 'expires_at'];
+    protected $fillable = ['user_id', 'title', 'body', 'category', 'pinned', 'publish_at', 'expires_at', 'event_date'];
 
     protected function casts(): array
     {
@@ -22,6 +22,7 @@ class Announcement extends Model
             'pinned' => 'boolean',
             'publish_at' => 'datetime',
             'expires_at' => 'datetime',
+            'event_date' => 'date:Y-m-d',
         ];
     }
 

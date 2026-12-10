@@ -16,6 +16,9 @@
     <h1>{{ $announcement->title }}</h1>
     <p>{{ $announcement->body }}</p>
     <small>Posted by {{ $announcement->user->name }} on {{ $announcement->created_at->format('d M Y') }}</small>
+    @if ($announcement->event_date)
+        <br><small>Event date: {{ $announcement->event_date->format('l, d F Y') }}</small>
+    @endif
     @if (auth()->user()->isAdmin() && ($announcement->publish_at || $announcement->expires_at))
         <br><small>
             @if ($announcement->publish_at) Shows from {{ $announcement->publish_at->format('d M Y H:i') }}. @endif

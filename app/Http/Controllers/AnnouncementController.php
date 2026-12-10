@@ -26,6 +26,7 @@ class AnnouncementController extends Controller
             'category' => ['nullable', Rule::in(Announcement::CATEGORIES)],
             'publish_at' => ['nullable', 'date'],
             'expires_at' => $expires,
+            'event_date' => ['nullable', 'date'],
         ];
     }
 
