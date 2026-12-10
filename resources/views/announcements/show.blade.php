@@ -14,6 +14,8 @@
     <p>{{ $announcement->body }}</p>
     <small>Posted by {{ $announcement->user->name }} on {{ $announcement->created_at->format('d M Y') }}</small>
 
+    @include('announcements._reactions')
+
     @if (auth()->user()->isAdmin())
         <div class="actions-row">
             <a class="btn btn-edit" href="{{ route('announcements.edit', $announcement) }}"><i data-lucide="pencil"></i> Edit</a>

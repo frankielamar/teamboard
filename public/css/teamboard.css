@@ -452,3 +452,11 @@ main { max-width: 1600px; width: 100%; margin: 0 auto; padding: 28px 40px; }
     .qs-trigger { padding: 8px 10px; }
     .qs-foot { display: none; }
 }
+
+/* Reactions */
+.reactions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.reactions form { margin: 0; }
+.react-btn { margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: var(--panel-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
+.react-btn:hover { background: var(--border); }
+.react-btn.on { background: var(--lime); color: #000; border-color: var(--lime); }
+.react-btn svg.lucide { width: 17px; height: 17px; }
