@@ -3,7 +3,16 @@
 @section('title', 'Staff Directory - TeamBoard')
 
 @section('content')
-<h1>Staff <span class="hl">Directory</span></h1>
+<div class="page-heading">
+    <div>
+        <h1>Staff <span class="hl">Directory</span></h1>
+    </div>
+    @if (auth()->user()->isAdmin())
+        <a class="btn" href="{{ route('admin.staff.create') }}">
+            <i data-lucide="user-plus"></i> Add new staff
+        </a>
+    @endif
+</div>
 
 <form method="GET" action="{{ route('staff.index') }}" class="card">
     <label for="search">Search by name, department or position</label>

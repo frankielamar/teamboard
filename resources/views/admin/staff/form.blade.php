@@ -31,11 +31,12 @@
         <label for="phone">Phone</label>
         <input type="text" id="phone" name="phone" value="{{ old('phone', $member->phone) }}">
 
-        <label for="role">Role</label>
+        <label for="role">Account role</label>
         <select id="role" name="role">
-            <option value="staff" @selected(old('role', $member->role ?? 'staff') === 'staff')>Staff</option>
-            <option value="admin" @selected(old('role', $member->role) === 'admin')>Admin</option>
+            <option value="staff" @selected(old('role', $member->role ?? 'staff') === 'staff')>Staff — directory access only</option>
+            <option value="admin" @selected(old('role', $member->role) === 'admin')>Admin — can manage staff and create announcements</option>
         </select>
+        @error('role') <span class="error" role="alert">{{ $message }}</span> @enderror
 
         <button type="submit"><i data-lucide="save"></i> Save</button>
     </form>
