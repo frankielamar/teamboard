@@ -14,6 +14,16 @@
             <span class="error" role="alert">{{ $message }}</span>
         @enderror
 
+        <label for="category">Category</label>
+        <select id="category" name="category">
+            @foreach (\App\Models\Document::CATEGORIES as $cat)
+                <option value="{{ $cat }}" @selected(old('category', 'General') === $cat)>{{ $cat }}</option>
+            @endforeach
+        </select>
+        @error('category')
+            <span class="error" role="alert">{{ $message }}</span>
+        @enderror
+
         <label for="file" class="sr-only">File</label>
         <div class="dropzone" id="dropzone">
             <input type="file" id="file" name="file" required>

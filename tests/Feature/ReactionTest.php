@@ -10,7 +10,7 @@ class ReactionTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function post(): array
+    private function makePost(): array
     {
         $admin = User::factory()->create(['role' => 'admin']);
         $announcement = $admin->announcements()->create(['title' => 'Big news', 'body' => 'Body']);
@@ -20,7 +20,7 @@ class ReactionTest extends TestCase
 
     public function test_staff_can_add_and_remove_a_reaction(): void
     {
-        [, $announcement] = $this->post();
+        [, $announcement] = $this->makePost();
         $staff = User::factory()->create();
 
         $this->actingAs($staff)->post("/announcements/{$announcement->id}/react", ['type' => 'like'])->assertRedirect();
@@ -32,7 +32,7 @@ class ReactionTest extends TestCase
 
     public function test_unknown_reaction_type_is_rejected(): void
     {
-        [, $announcement] = $this->post();
+        [, $announcement] = $this->makePost();
 
         $this->actingAs(User::factory()->create())
             ->post("/announcements/{$announcement->id}/react", ['type' => 'hack'])
@@ -43,14 +43,14 @@ class ReactionTest extends TestCase
 
     public function test_guest_cannot_react(): void
     {
-        [, $announcement] = $this->post();
+        [, $announcement] = $this->makePost();
 
         $this->post("/announcements/{$announcement->id}/react", ['type' => 'like'])->assertRedirect('/login');
     }
 
     public function test_post_page_shows_reaction_buttons(): void
     {
-        [, $announcement] = $this->post();
+        [, $announcement] = $this->makePost();
 
         $this->actingAs(User::factory()->create())
             ->get("/announcements/{$announcement->id}")

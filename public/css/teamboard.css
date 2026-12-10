@@ -470,3 +470,15 @@ img.staff-avatar { margin: 0 auto 12px; }
 .photo-hint { margin: 0 0 8px; color: var(--muted); font-size: .85rem; }
 .photo-form { display: flex; flex-direction: column; gap: 6px; max-width: 360px; }
 .photo-actions form + form { margin-top: 4px; }
+
+/* Document category tag */
+.doc-tag { margin: 0 0 0 8px; padding: 2px 10px; font-size: .7rem; vertical-align: middle; }
+
+/* Page headings */
+.page-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.page-heading h1 { margin-bottom: 0; }
+.page-heading .btn { margin-top: 0; }
+
+@media (max-width: 640px) {
+    .page-heading { align-items: flex-start; flex-direction: column; }
+}

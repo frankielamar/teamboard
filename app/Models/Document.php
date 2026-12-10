@@ -10,7 +10,9 @@ class Document extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['user_id', 'title', 'file_path', 'original_name'];
+    protected $fillable = ['user_id', 'title', 'category', 'file_path', 'original_name'];
+
+    public const CATEGORIES = ['General', 'Policy', 'HR', 'Finance', 'IT', 'Training'];
 
     public function user(): BelongsTo
     {
