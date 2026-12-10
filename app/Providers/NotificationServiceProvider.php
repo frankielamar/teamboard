@@ -18,17 +18,17 @@ class NotificationServiceProvider extends ServiceProvider
             try {
                 $uid = auth()->id();
 
-                $items = Announcement::with('user')
-                    ->where('user_id', '!=', $uid)
-                    ->whereNotIn('id', fn ($q) => $q->select('announcement_id')->from('announcement_reads')->where('user_id', $uid))
-                    ->latest()
-                    ->take(5)
-                    ->get();
+                $unread = Announcement::where('user_id', '!=', $uid)
+                    ->whereNotIn('id', fn ($q) => $q->select('announcement_id')->from('announcement_reads')->where('user_id', $uid));
+
+                $count = (clone $unread)->count();
+                $items = (clone $unread)->with('user')->latest()->take(5)->get();
             } catch (\Throwable $e) {
+                $count = 0;
                 $items = collect();
             }
 
-            $view->with('bellItems', $items);
+            $view->with('unreadCount', $count)->with('bellItems', $items);
         });
     }
 }

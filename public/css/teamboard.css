@@ -415,3 +415,17 @@ html, body { background: var(--bg); }
 .btn-edit:hover { background: var(--panel-2); text-decoration: none; }
 .btn-danger { margin: 0; background: #ef4444; color: #fff; }
 .btn-danger:hover { background: #dc2626; }
+
+/* Sidebar hidden by default, opens with the burger button */
+.sidebar { position: fixed; top: 0; left: -290px; height: 100vh; z-index: 50; transition: left .25s ease; }
+.sidebar.open { left: 0; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .55); }
+.topbar .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+/* Use the full width now that the sidebar is hidden */
+html, body { background: var(--bg); }
+.shell { display: block; }
+.main-area { width: 100%; }
+main { max-width: 1600px; width: 100%; margin: 0 auto; padding: 28px 40px; }
+@media (max-width: 800px) {
+    main { padding: 18px; }
+}
