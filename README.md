@@ -1,58 +1,154 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TeamBoard
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Internal announcement system for ** Intranet Systems Development**. TeamBoard is a lightweight staff directory and notice board where employees can view colleagues' details, read announcements, share documents and keep track of company events. Built with Laravel.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+**Announcements**
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Staff read announcements; admins post, edit, delete and pin them
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Categories (General, Urgent, Event, HR) with filter chips
 
-## Learning Laravel
+- Unread "New" tags and a notification bell with an unread counter
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Emoji-style reactions on each announcement
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Scheduling: choose a "Show from" and "Hide after" time. Staff only see live posts, admins see everything with a Scheduled or Expired label
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**Event calendar**
 
-## Agentic Development
+- Give an announcement an event date and it appears on a month view (`/calendar`)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Previous / next month navigation
 
-```bash
-composer require laravel/boost --dev
+- Counter of events in the next 7 days on the sidebar link, the calendar page and the notification bell
 
-php artisan boost:install
+**Staff directory and people**
+
+- Searchable staff directory (name, department, position)
+
+- Admins add, edit and delete staff and choose their role
+
+- Profile page with photo upload, password change and birthday
+
+- Dashboard widget with upcoming birthdays and new joiners
+
+- Admin CSV export of the staff list
+
+**Documents**
+
+- Any staff member uploads and downloads files
+
+- Categories and a download counter
+
+- Only the uploader or an admin can delete a file
+
+**Dashboard and extras**
+
+- Dashboard with staff-by-department and weekly activity charts
+
+- Quick search (Ctrl + K) across staff and announcements
+
+- Light and dark theme, responsive sidebar, skip link and labelled forms for accessibility
+
+- Admin activity log
+
+- Landing page for visitors who are not logged in
+
+## Tech stack
+
+Laravel 13, PHP 8.4, MariaDB / MySQL, Blade templates, plain CSS and JavaScript, Lucide icons.
+
+## Requirements
+
+- PHP 8.2 or higher with the `mbstring`, `xml`, `curl`, `zip` and `pdo\_mysql` extensions
+
+- Composer
+
+- MariaDB or MySQL
+
+## Setup
+
+```
+git clone https://github.com/frankielamar/teamboard.git  
+cd teamboard  
+composer install  
+cp .env.example .env  
+php artisan key:generate
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Create an empty database called `teamboard` and a database user, for example:
 
-## Contributing
+```
+CREATE DATABASE teamboard;  
+CREATE USER 'teamboard'@'localhost' IDENTIFIED BY 'choose-a-password';  
+GRANT ALL PRIVILEGES ON teamboard.\* TO 'teamboard'@'localhost';  
+FLUSH PRIVILEGES;
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Put those details in `.env` (`DB\_CONNECTION=mariadb`, `DB\_DATABASE`, `DB\_USERNAME`, `DB\_PASSWORD`), then run:
 
-## Code of Conduct
+```
+php artisan migrate --seed  
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Open http://127.0.0.1:8000
 
-## Security Vulnerabilities
+## Demo accounts
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+All demo accounts use the password `password123` (for local testing only).
 
-## License
+| Role | Email |
+| - | - |
+| Admin | [admin@teamboard.test](mailto:admin@teamboard.test) |
+| Staff | [alice@teamboard.test](mailto:alice@teamboard.test) |
+| Staff | [brice@teamboard.test](mailto:brice@teamboard.test) |
+| Staff | [carine@teamboard.test](mailto:carine@teamboard.test) |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Tests
+
+```
+php artisan test
+```
+
+The tests use an in-memory SQLite database, so they never touch your real data. They cover login and access control, announcements, scheduling, the calendar and its counter, notifications, reactions, search, avatars, documents, staff management and the birthdays widget.
+
+## Security measures
+
+- **CSRF protection:** every form includes `@csrf`.
+
+- **XSS prevention:** Blade `\{\{ \}\}` escapes all output.
+
+- **SQL injection prevention:** Eloquent and the query builder use bound parameters, including the search boxes.
+
+- **Password hashing:** passwords are stored hashed through the `hashed` cast.
+
+- **Session security:** the session ID is regenerated on login and invalidated on logout.
+
+- **Brute-force protection:** login attempts, search and reactions are rate limited with `throttle` middleware.
+
+- **Authentication middleware:** `auth` and `guest` middleware protect the routes.
+
+- **Role-based access:** only admins manage announcements and staff (403 otherwise). The `role` column is not mass-assignable, so users cannot make themselves admin.
+
+- **Validation:** all input is validated on the server, including dates, categories and birthdays.
+
+- **Safe file uploads:** type and size validation, files kept in private storage with random names, downloads go through an authenticated route.
+
+- **Secrets:** `.env` is excluded from Git; only `.env.example` is committed.
+
+
+## Team contributions
+
+| Contributor | GitHub | Work |
+| - | - | - |
+| Kuete Franklin | frankielamar | Project setup, authentication, announcements, staff directory, documents, dashboard, notifications, reactions, search, profile photos, tests, documentation |
+| macbraine |  | Staff directory improvements and admin role management (add staff, role assignment) |
+| BIMEH MARGARET | Margaret211 | Scheduled and expiring announcements, event calendar with upcoming-events counter and notifications, birthdays and new joiners widget |
+
+
+Each person's work is committed under their own name in the Git history.
+
