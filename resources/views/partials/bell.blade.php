@@ -1,8 +1,12 @@
+@php
+    $upcoming = auth()->user()->upcomingEvents();
+    $bellTotal = ($unreadCount ?? 0) + $upcoming->count();
+@endphp
 <div class="bell" id="bell">
-    <button type="button" class="bell-btn" id="bellBtn" aria-haspopup="true" aria-expanded="false" aria-controls="bellPanel" aria-label="Notifications, {{ $unreadCount ?? 0 }} unread">
+    <button type="button" class="bell-btn" id="bellBtn" aria-haspopup="true" aria-expanded="false" aria-controls="bellPanel" aria-label="Notifications, {{ $bellTotal }} new">
         <i data-lucide="bell"></i>
-        @if (($unreadCount ?? 0) > 0)
-            <span class="bell-count">{{ $unreadCount > 9 ? '9+' : $unreadCount }}</span>
+        @if ($bellTotal > 0)
+            <span class="bell-count">{{ $bellTotal > 9 ? '9+' : $bellTotal }}</span>
         @endif
     </button>
 
@@ -17,6 +21,20 @@
             @endif
         </div>
 
+        @if ($upcoming->isNotEmpty())
+            <p style="margin:8px 12px 4px; font-size:.75rem; font-weight:700; opacity:.7;">Events this week</p>
+            @foreach ($upcoming as $event)
+                <a class="bell-item" href="{{ route('announcements.show', $event) }}">
+                    <span class="bell-dot"></span>
+                    <span>
+                        <strong>{{ $event->title }}</strong>
+                        <small>{{ $event->event_date->isToday() ? 'Today' : ($event->event_date->isTomorrow() ? 'Tomorrow' : $event->event_date->format('D, d M')) }}</small>
+                    </span>
+                </a>
+            @endforeach
+            <p style="margin:8px 12px 4px; font-size:.75rem; font-weight:700; opacity:.7;">Announcements</p>
+        @endif
+
         @forelse (($bellItems ?? []) as $item)
             <a class="bell-item" href="{{ route('announcements.show', $item) }}">
                 <span class="bell-dot"></span>
@@ -30,6 +48,7 @@
         @endforelse
 
         <a class="bell-all" href="{{ route('announcements.index') }}">View all announcements</a>
+        <a class="bell-all" href="{{ route('calendar.index') }}">View calendar</a>
     </div>
 </div>
 

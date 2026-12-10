@@ -33,6 +33,15 @@
     </div>
 </div>
 
+@php $soon = auth()->user()->upcomingEventsCount(); @endphp
+<p role="status">
+    @if ($soon > 0)
+        <strong>{{ $soon }} {{ \Illuminate\Support\Str::plural('event', $soon) }} in the next 7 days</strong>
+    @else
+        No events in the next 7 days.
+    @endif
+</p>
+
 <div class="card cal-wrap">
     <table class="cal">
         <caption class="sr-only">Events for {{ $current->format('F Y') }}</caption>

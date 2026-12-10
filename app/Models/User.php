@@ -52,6 +52,22 @@ class User extends Authenticatable
         return Announcement::whereDoesntHave('readers', fn ($q) => $q->where('users.id', $this->id))->count();
     }
 
+    /** Events (announcements with an event date) from today up to 7 days ahead. */
+    public function upcomingEvents(): \Illuminate\Support\Collection
+    {
+        return Announcement::whereNotNull('event_date')
+            ->whereDate('event_date', '>=', now()->toDateString())
+            ->whereDate('event_date', '<=', now()->addDays(7)->toDateString())
+            ->orderBy('event_date')
+            ->orderBy('title')
+            ->get();
+    }
+
+    public function upcomingEventsCount(): int
+    {
+        return $this->upcomingEvents()->count();
+    }
+
     public function isAdmin(): bool
     {
         return $this->role === 'admin';

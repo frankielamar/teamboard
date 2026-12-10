@@ -23,7 +23,7 @@
                 <p class="nav-label">Menu</p>
                 <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}"><i data-lucide="layout-dashboard"></i> Dashboard</a>
                 <a href="{{ route('announcements.index') }}" class="{{ request()->routeIs('announcements.index', 'announcements.show') ? 'active' : '' }}"><i data-lucide="megaphone"></i> Announcements @php $unread = auth()->user()->unreadAnnouncementsCount(); @endphp @if ($unread > 0)<span class="badge-count">{{ $unread }}</span>@endif</a>
-                <a href="{{ route('calendar.index') }}" class="{{ request()->routeIs('calendar.*') ? 'active' : '' }}"><i data-lucide="calendar-days"></i> Calendar</a>
+                <a href="{{ route('calendar.index') }}" class="{{ request()->routeIs('calendar.*') ? 'active' : '' }}"><i data-lucide="calendar-days"></i> Calendar @php $upcomingCount = auth()->user()->upcomingEventsCount(); @endphp @if ($upcomingCount > 0)<span class="badge-count">{{ $upcomingCount }}</span>@endif</a>
                 <a href="{{ route('staff.index') }}" class="{{ request()->routeIs('staff.*') ? 'active' : '' }}"><i data-lucide="users"></i> Staff Directory</a>
                 <a href="{{ route('documents.index') }}" class="{{ request()->routeIs('documents.index') ? 'active' : '' }}"><i data-lucide="file-text"></i> Documents</a>
                 <a href="{{ route('documents.create') }}" class="{{ request()->routeIs('documents.create') ? 'active' : '' }}"><i data-lucide="upload"></i> Upload Document</a>
