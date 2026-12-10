@@ -56,6 +56,7 @@
                 <i data-lucide="calendar"></i>
                 <span>{{ now()->format('l, d F Y') }}</span>
                 <button type="button" id="themeBtn" class="theme-btn" aria-label="Switch between light and dark theme"><i data-lucide="sun-moon"></i></button>
+                <button type="button" class="qs-trigger" id="qsTrigger" aria-label="Open quick search"><i data-lucide="search"></i> <span>Search</span> <kbd>Ctrl K</kbd></button>
                 @include('partials.bell')
             </header>
             <main id="content">
@@ -82,5 +83,8 @@
         if (window.lucide) { lucide.createIcons(); }
     </script>
     <script src="{{ asset('js/sidebar.js') }}"></script>
+    @auth
+    @include('partials.quick-search')
+    @endauth
 </body>
 </html>
