@@ -15,10 +15,17 @@ class AnnouncementController extends Controller
 
     private function rules(): array
     {
+        $expires = ['nullable', 'date'];
+        if (request()->filled('publish_at')) {
+            $expires[] = 'after:publish_at';
+        }
+
         return [
             'title' => ['required', 'string', 'max:255'],
             'body' => ['required', 'string'],
             'category' => ['nullable', Rule::in(Announcement::CATEGORIES)],
+            'publish_at' => ['nullable', 'date'],
+            'expires_at' => $expires,
         ];
     }
 
@@ -32,7 +39,7 @@ class AnnouncementController extends Controller
         $announcements = Announcement::with('user')
             ->when($category, fn ($q) => $q->where('category', $category))
             ->orderByDesc('pinned')
-            ->latest()
+            ->orderByRaw('COALESCE(announcements.publish_at, announcements.created_at) DESC')
             ->paginate(10)
             ->withQueryString();
 

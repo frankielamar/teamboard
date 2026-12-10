@@ -21,6 +21,20 @@
     <span class="error" role="alert">{{ $message }}</span>
 @enderror
 
+<label for="publish_at">Show from (optional)</label>
+<input type="datetime-local" id="publish_at" name="publish_at" value="{{ old('publish_at', ($announcement->publish_at ?? null)?->format('Y-m-d\TH:i')) }}">
+<small>Leave empty to publish immediately.</small>
+@error('publish_at')
+    <span class="error" role="alert">{{ $message }}</span>
+@enderror
+
+<label for="expires_at">Hide after (optional)</label>
+<input type="datetime-local" id="expires_at" name="expires_at" value="{{ old('expires_at', ($announcement->expires_at ?? null)?->format('Y-m-d\TH:i')) }}">
+<small>Leave empty to keep it up until an admin deletes it.</small>
+@error('expires_at')
+    <span class="error" role="alert">{{ $message }}</span>
+@enderror
+
 <label class="check">
     <input type="checkbox" name="pinned" value="1" @checked(old('pinned', $announcement->pinned ?? false))>
     Pin this announcement to the top

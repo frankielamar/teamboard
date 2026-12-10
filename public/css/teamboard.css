@@ -482,3 +482,7 @@ img.staff-avatar { margin: 0 auto 12px; }
 @media (max-width: 640px) {
     .page-heading { align-items: flex-start; flex-direction: column; }
 }
+
+/* Feature 1 styles */
+.cat-scheduled { background: rgba(255, 193, 7, .18); color: #ffd666; }
+.cat-expired { background: rgba(154, 163, 178, .22); color: #aab2c0; }

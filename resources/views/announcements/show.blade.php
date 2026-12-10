@@ -9,10 +9,19 @@
         @if ($announcement->pinned)
             <span class="pin"><i data-lucide="pin"></i> Pinned</span>
         @endif
+        @if (auth()->user()->isAdmin() && $announcement->scheduleStatus())
+            <span class="cat cat-{{ strtolower($announcement->scheduleStatus()) }}">{{ $announcement->scheduleStatus() }}</span>
+        @endif
     </p>
     <h1>{{ $announcement->title }}</h1>
     <p>{{ $announcement->body }}</p>
     <small>Posted by {{ $announcement->user->name }} on {{ $announcement->created_at->format('d M Y') }}</small>
+    @if (auth()->user()->isAdmin() && ($announcement->publish_at || $announcement->expires_at))
+        <br><small>
+            @if ($announcement->publish_at) Shows from {{ $announcement->publish_at->format('d M Y H:i') }}. @endif
+            @if ($announcement->expires_at) Hides after {{ $announcement->expires_at->format('d M Y H:i') }}. @endif
+        </small>
+    @endif
 
     @include('announcements._reactions')
 

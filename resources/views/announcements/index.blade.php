@@ -25,6 +25,9 @@
             @if ($announcement->pinned)
                 <span class="pin"><i data-lucide="pin"></i> Pinned</span>
             @endif
+            @if (auth()->user()->isAdmin() && $announcement->scheduleStatus())
+                <span class="cat cat-{{ strtolower($announcement->scheduleStatus()) }}">{{ $announcement->scheduleStatus() }}</span>
+            @endif
         </p>
         <h2><a href="{{ route('announcements.show', $announcement) }}">{{ $announcement->title }}</a></h2>
         <p>{{ \Illuminate\Support\Str::limit($announcement->body, 150) }}</p>
