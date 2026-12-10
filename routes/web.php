@@ -21,6 +21,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/notifications/read-all', [\App\Http\Controllers\NotificationController::class, 'readAll'])->name('notifications.read-all');
     Route::resource('announcements', AnnouncementController::class);
     Route::get('/staff', [StaffController::class, 'index'])->name('staff.index');
     Route::get('/documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');

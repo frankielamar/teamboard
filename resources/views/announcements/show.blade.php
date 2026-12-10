@@ -15,14 +15,14 @@
     <small>Posted by {{ $announcement->user->name }} on {{ $announcement->created_at->format('d M Y') }}</small>
 
     @if (auth()->user()->isAdmin())
-        <p>
-            <a href="{{ route('announcements.edit', $announcement) }}">Edit</a>
-        </p>
-        <form method="POST" action="{{ route('announcements.destroy', $announcement) }}" onsubmit="return confirm('Delete this announcement?');">
-            @csrf
-            @method('DELETE')
-            <button type="submit">Delete</button>
-        </form>
+        <div class="actions-row">
+            <a class="btn btn-edit" href="{{ route('announcements.edit', $announcement) }}"><i data-lucide="pencil"></i> Edit</a>
+            <form method="POST" action="{{ route('announcements.destroy', $announcement) }}" onsubmit="return confirm('Delete this announcement?');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="btn-danger"><i data-lucide="trash-2"></i> Delete</button>
+            </form>
+        </div>
     @endif
 </div>
 <p><a href="{{ route('announcements.index') }}">Back to announcements</a></p>

@@ -56,6 +56,7 @@
                 <i data-lucide="calendar"></i>
                 <span>{{ now()->format('l, d F Y') }}</span>
                 <button type="button" id="themeBtn" class="theme-btn" aria-label="Switch between light and dark theme"><i data-lucide="sun-moon"></i></button>
+                @include('partials.bell')
             </header>
             <main id="content">
                 @if (session('success'))
