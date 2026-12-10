@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'department', 'position', 'phone'])]
+#[Fillable(['name', 'email', 'password', 'department', 'position', 'phone', 'birthday'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -29,6 +29,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'birthday' => 'date:Y-m-d',
         ];
     }
 
@@ -66,6 +67,42 @@ class User extends Authenticatable
     public function upcomingEventsCount(): int
     {
         return $this->upcomingEvents()->count();
+    }
+
+    /**
+     * Birthdays coming up in the next $days days (today included).
+     * Returns a list of ['user', 'date', 'days'] sorted by the nearest first.
+     */
+    public static function upcomingBirthdays(int $days = 30): \Illuminate\Support\Collection
+    {
+        $today = now()->startOfDay();
+
+        return static::whereNotNull('birthday')->get()
+            ->map(function (User $user) use ($today) {
+                $month = $user->birthday->month;
+                $day = $user->birthday->day;
+
+                $next = \Carbon\Carbon::create($today->year, $month, 1)->startOfDay();
+                $next->day(min($day, $next->daysInMonth));
+
+                if ($next->lt($today)) {
+                    $next = \Carbon\Carbon::create($today->year + 1, $month, 1)->startOfDay();
+                    $next->day(min($day, $next->daysInMonth));
+                }
+
+                return ['user' => $user, 'date' => $next, 'days' => (int) $today->diffInDays($next)];
+            })
+            ->filter(fn ($row) => $row['days'] <= $days)
+            ->sortBy('days')
+            ->values();
+    }
+
+    /** People whose account was created in the last $days days. */
+    public static function newJoiners(int $days = 30): \Illuminate\Support\Collection
+    {
+        return static::where('created_at', '>=', now()->subDays($days)->startOfDay())
+            ->orderByDesc('created_at')
+            ->get();
     }
 
     public function isAdmin(): bool

@@ -42,6 +42,8 @@ class DashboardController extends Controller
             'byDepartment' => $byDepartment,
             'weekly' => $weekly,
             'weeklyMax' => $weeklyMax,
+            'birthdays' => User::upcomingBirthdays(30),
+            'newJoiners' => User::newJoiners(30),
         ]);
     }
 }

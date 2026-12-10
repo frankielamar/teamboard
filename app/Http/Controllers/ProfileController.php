@@ -21,6 +21,7 @@ class ProfileController extends Controller
             'department' => ['nullable', 'string', 'max:255'],
             'position' => ['nullable', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:30'],
+            'birthday' => ['nullable', 'date', 'before_or_equal:today'],
             'current_password' => ['nullable', 'required_with:password', 'string'],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ]);
@@ -32,7 +33,7 @@ class ProfileController extends Controller
             $user->password = $data['password'];
         }
 
-        $user->fill(collect($data)->only(['name', 'department', 'position', 'phone'])->all());
+        $user->fill(collect($data)->only(['name', 'department', 'position', 'phone', 'birthday'])->all());
         $user->save();
 
         return redirect()->route('profile.edit')->with('success', 'Profile updated.');

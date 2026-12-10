@@ -32,6 +32,42 @@
 
 <div class="two-col">
     <div class="card">
+        <h2><i data-lucide="cake"></i> Upcoming <span class="hl">birthdays</span></h2>
+        @forelse ($birthdays->take(6) as $b)
+            <div class="list-item">
+                <strong>{{ $b['user']->name }}</strong>
+                <small>
+                    {{ $b['user']->department }}
+                    @if ($b['user']->department) · @endif
+                    @if ($b['days'] === 0)
+                        Today
+                    @elseif ($b['days'] === 1)
+                        Tomorrow
+                    @else
+                        {{ $b['date']->format('d M') }} (in {{ $b['days'] }} days)
+                    @endif
+                </small>
+            </div>
+        @empty
+            <p>No birthdays in the next 30 days.</p>
+        @endforelse
+    </div>
+
+    <div class="card">
+        <h2><i data-lucide="user-plus"></i> New <span class="hl">joiners</span></h2>
+        @forelse ($newJoiners->take(6) as $person)
+            <div class="list-item">
+                <strong>{{ $person->name }}</strong>
+                <small>{{ $person->position ?: 'Staff' }}{{ $person->department ? ' · ' . $person->department : '' }} · joined {{ $person->created_at->diffForHumans() }}</small>
+            </div>
+        @empty
+            <p>No new joiners in the last 30 days.</p>
+        @endforelse
+    </div>
+</div>
+
+<div class="two-col">
+    <div class="card">
         <h2>Staff by <span class="hl">department</span></h2>
         @php($deptMax = max($byDepartment->max() ?? 1, 1))
         @forelse ($byDepartment as $dept => $total)

@@ -38,6 +38,7 @@ class StaffAdminController extends Controller
             'department' => ['nullable', 'string', 'max:255'],
             'position' => ['nullable', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:30'],
+            'birthday' => ['nullable', 'date', 'before_or_equal:today'],
             'role' => ['required', Rule::in(['staff', 'admin'])],
         ]);
 
@@ -65,6 +66,7 @@ class StaffAdminController extends Controller
             'department' => ['nullable', 'string', 'max:255'],
             'position' => ['nullable', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:30'],
+            'birthday' => ['nullable', 'date', 'before_or_equal:today'],
             'role' => ['required', Rule::in(['staff', 'admin'])],
         ]);
 

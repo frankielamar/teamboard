@@ -28,6 +28,10 @@
         <label for="phone">Phone</label>
         <input type="text" id="phone" name="phone" value="{{ old('phone', $user->phone) }}">
 
+        <label for="birthday">Birthday (optional)</label>
+        <input type="date" id="birthday" name="birthday" value="{{ old('birthday', $user->birthday?->format('Y-m-d')) }}" max="{{ now()->toDateString() }}">
+        @error('birthday') <span class="error" role="alert">{{ $message }}</span> @enderror
+
         <h2 style="margin-top:26px;">Change password (optional)</h2>
         <label for="current_password">Current password</label>
         <input type="password" id="current_password" name="current_password">

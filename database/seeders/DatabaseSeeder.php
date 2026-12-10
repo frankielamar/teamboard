@@ -49,5 +49,7 @@ class DatabaseSeeder extends Seeder
             'title' => 'Staff meeting on Friday',
             'body' => 'All staff should be in the main hall by 10am.',
         ]);
+
+        $this->call(BirthdayDemoSeeder::class);
     }
 }

@@ -31,6 +31,10 @@
         <label for="phone">Phone</label>
         <input type="text" id="phone" name="phone" value="{{ old('phone', $member->phone) }}">
 
+        <label for="birthday">Birthday (optional)</label>
+        <input type="date" id="birthday" name="birthday" value="{{ old('birthday', $member->birthday?->format('Y-m-d')) }}" max="{{ now()->toDateString() }}">
+        @error('birthday') <span class="error" role="alert">{{ $message }}</span> @enderror
+
         <label for="role">Account role</label>
         <select id="role" name="role">
             <option value="staff" @selected(old('role', $member->role ?? 'staff') === 'staff')>Staff — directory access only</option>
